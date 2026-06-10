@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CLAT 2026 Unseen Passage Mock</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <p class="kicker">CLAT 2026 practice</p>
+          <h1>Unseen Passage Mock Test</h1>
+        </div>
+        <div class="timer" aria-live="polite">
+          <span id="timerText">120:00</span>
+          <small>timer</small>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="panel controls" aria-label="Mock controls">
+          <label for="modeSelect">Mode</label>
+          <select id="modeSelect">
+            <option value="all">Full available mock</option>
+            <option value="English Language">English Language</option>
+            <option value="Current Affairs">Current Affairs</option>
+            <option value="Legal Reasoning">Legal Reasoning</option>
+            <option value="Logical Reasoning">Logical Reasoning</option>
+            <option value="Quantitative Techniques">Quantitative Techniques</option>
+          </select>
+
+          <label for="timeSelect">Timer</label>
+          <select id="timeSelect">
+            <option value="120">120 minutes</option>
+            <option value="60">60 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="0">Untimed</option>
+          </select>
+
+          <div class="button-grid">
+            <button id="startBtn" type="button">Start</button>
+            <button id="submitBtn" type="button">Submit</button>
+            <button id="resetBtn" type="button">Reset</button>
+          </div>
+
+          <div class="score-card">
+            <strong id="scoreText">Score: 0</strong>
+            <span id="attemptText">Attempted: 0 / 0</span>
+            <span id="accuracyText">Accuracy: 0%</span>
+          </div>
+
+          <div>
+            <h2>Passages</h2>
+            <div id="passageList" class="passage-list"></div>
+          </div>
+        </aside>
+
+        <section class="workspace">
+          <article class="panel passage-card">
+            <div class="section-row">
+              <span id="sectionBadge" class="badge">Section</span>
+              <span id="questionRange">Questions</span>
+            </div>
+            <h2 id="passageTitle">Choose Start</h2>
+            <p id="passageMeta" class="muted"></p>
+            <div id="passageText" class="passage-text"></div>
+          </article>
+
+          <article class="panel question-card">
+            <div class="question-head">
+              <button id="prevQuestion" type="button">Previous</button>
+              <span id="questionCounter">Question 1</span>
+              <button id="nextQuestion" type="button">Next</button>
+            </div>
+
+            <h3 id="questionText"></h3>
+            <div id="options" class="options"></div>
+            <div class="question-actions">
+              <button id="clearAnswer" type="button">Clear Answer</button>
+              <button id="markReview" type="button">Mark Review</button>
+            </div>
+            <p id="explanation" class="explanation"></p>
+          </article>
+        </section>
+
+        <aside class="panel navigator" aria-label="Question navigator">
+          <h2>Question Grid</h2>
+          <div id="questionGrid" class="question-grid"></div>
+          <div class="legend">
+            <span><i class="dot answered"></i>Answered</span>
+            <span><i class="dot review"></i>Review</span>
+            <span><i class="dot current"></i>Current</span>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="mock-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
